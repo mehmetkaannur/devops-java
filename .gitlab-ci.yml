@@ -17,7 +17,7 @@ test-job:
 stage-job:
   stage: deploy_staging
   script:
-    - pm2 stop target/bin/simplewebapp 2> /dev/null
+    - pm2 stop target/bin/simplewebapp || true
     - pm2 start target/bin/simplewebapp
 
 deploy-job:
