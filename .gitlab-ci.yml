@@ -1,3 +1,9 @@
+stages:
+  - build
+  - test
+  - deploy_staging
+  - deploy_production
+
 build-job:
   stage: build
   script:
@@ -8,8 +14,14 @@ test-job:
   script:
     - mvn test
 
+stage-job:
+  stage: deploy_staging
+  script:
+    - pm2 stop target/bin/simplewebapp
+    - pm2 start target/bin/simplewebapp
+
 deploy-job:
-  stage: deploy
+  stage: deploy_production
   script:
     - mvn package
     - export PORT=5000
