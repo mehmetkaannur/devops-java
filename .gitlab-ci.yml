@@ -13,3 +13,4 @@ deploy-job:
   script:
     - mvn package
     - export PORT=5000
+    - tsuru app deploy --app simplewebapp-mkn123 target ./Procfile
