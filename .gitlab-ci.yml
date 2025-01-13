@@ -17,13 +17,13 @@ test-job:
 stage-job:
   stage: deploy_staging
   script:
+    - mvn package
+    - export PORT=5000
     - pm2 stop target/bin/simplewebapp || true
     - pm2 start target/bin/simplewebapp
 
 deploy-job:
   stage: deploy_production
   script:
-    - mvn package
-    - export PORT=5000
     - tsuru target add impaas https://impaas.uk -s
     - tsuru app deploy --app simplewebapp-mkn123 target ./Procfile
