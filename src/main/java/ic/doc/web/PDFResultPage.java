@@ -4,12 +4,12 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.PrintWriter;
 
-public class QueryResultPage implements Page {
+public class PDFResultPage implements Page {
 
     private final String query;
     private final String answer;
 
-    public QueryResultPage(String query, String answer) {
+    public PDFResultPage(String query, String answer) {
         this.query = query;
         this.answer = answer;
     }

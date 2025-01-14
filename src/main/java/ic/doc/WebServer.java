@@ -3,6 +3,7 @@ package ic.doc;
 import ic.doc.web.HTMLResultPage;
 import ic.doc.web.MDResultPage;
 import ic.doc.web.IndexPage;
+import ic.doc.web.PDFResultPage;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.servlet.ServletHandler;
 import org.eclipse.jetty.servlet.ServletHolder;
