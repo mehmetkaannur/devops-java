@@ -2,7 +2,8 @@ package ic.doc.web;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.io.PrintWriter;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 public class IndexPage implements Page {
 
