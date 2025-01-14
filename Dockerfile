@@ -11,5 +11,5 @@ RUN mkdir -p /simplewebapp
 COPY . /simplewebapp
 WORKDIR /simplewebapp
 RUN mvn package
-ENV PORT=8080
+ENV PORT=5000
 CMD sh /simplewebapp/target/bin/simplewebapp
