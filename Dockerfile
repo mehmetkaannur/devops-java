@@ -31,10 +31,8 @@ RUN set -eux \
 ENV LANG=C.UTF-8
 ENV JAVA_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
 
-RUN apk update
-
 # Install Maven
-RUN apk add maven
+RUN apk add --update maven
 
 RUN apk add pandoc -y
 RUN apk add pdflatex -y
