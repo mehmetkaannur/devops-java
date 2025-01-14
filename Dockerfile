@@ -11,4 +11,4 @@ RUN mkdir -p /simplewebapp
 COPY . /simplewebapp
 WORKDIR /simplewebapp
 RUN mvn package
-RUN sh /target/bin/simplewebapp
+RUN sh /simplewebapp/target/bin/simplewebapp
