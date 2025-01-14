@@ -18,7 +18,7 @@ stage-job:
   stage: deploy_staging
   script:
     - mvn package
-    - pm2 stop all
+    - pm2 stop all || true
     - docker rm -v -f $(docker ps -qa) || true
     - docker build -t my_image .
     - pm2 "docker run my_image"
