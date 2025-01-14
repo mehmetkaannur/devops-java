@@ -6,8 +6,7 @@ RUN apt-get update
 RUN apt-get install maven -y
 
 RUN apt-get install pandoc -y
-RUN apt-get install pdflatex -y
-RUN apk add texlive-latex-base texlive-fonts-recommended texlive-latex-extra -y
+RUN apt-get install texlive-latex-base texlive-fonts-recommended texlive-latex-extra -y
 RUN mkdir -p /simplewebapp
 COPY ./src /simplewebapp
 WORKDIR /simplewebapp
