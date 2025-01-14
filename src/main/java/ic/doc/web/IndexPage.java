@@ -25,6 +25,9 @@ public class IndexPage implements Page {
                     
                     "<input type=\"radio\" id=\"markdown\" name=\"format\" value=\"markdown\">" +
                     "<label for=\"markdown\">Markdown</label><br><br>" +
+
+                    "<input type=\"radio\" id=\"pdf\" name=\"format\" value=\"pdf\">" +
+                    "<label for=\"pdf\">PDF</label><br><br>" +
         
                 "<button type=\"submit\">Submit</button>" +
             "</form>" +

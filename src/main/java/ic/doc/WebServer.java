@@ -35,7 +35,10 @@ public class WebServer {
                 new HTMLResultPage(query, new QueryProcessor().process(query)).writeTo(resp);
             } else if ("markdown".equals(format)) {
                 new MDResultPage(query, new QueryProcessor().process(query)).writeTo(resp);
-            } else {
+            } else if ("pfg".equals(format)) {
+                new PDFResultPage(query, new QueryProcessor().process(query)).writeTo(resp);
+            }
+            else {
                 new IndexPage().writeTo(resp);
             }
         }
