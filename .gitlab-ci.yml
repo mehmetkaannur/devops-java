@@ -19,7 +19,7 @@ stage-job:
   script:
     - mvn package
     - docker build -t my_image .
-    - pm2 stop web_app || true
+    - pm2 stop all || true
     - pm2 start "docker run -e PORT=8080 -p 5000:8080 my_image" --name "web_app"
 
 deploy-job:
@@ -27,3 +27,5 @@ deploy-job:
   script:
     - docker build -t my_image .
     - tsuru app deploy --app simplewebapp-mkn123 --dockerfile .
+  only:
+    - master
