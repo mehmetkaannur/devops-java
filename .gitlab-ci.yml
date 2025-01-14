@@ -37,9 +37,10 @@ stage-job:
   stage: deploy_staging
   script:
     - mvn package
+    - pm2 stop all || true
+    - docker rm -v -f $(docker ps -qa) || true
     - docker build -t my_image .
-    - pm2 delete all || true
-    - pm2 start "docker build -t my_image .; docker run -p 5000:5000 my_image" --name "web_app"
+    - pm2 start "docker run -p 5000:5000 my_image"
 
 docker-push:
   stage: push_image
