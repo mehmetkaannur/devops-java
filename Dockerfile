@@ -31,12 +31,14 @@ RUN set -eux \
 ENV LANG=C.UTF-8
 ENV JAVA_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
 
-# Install Maven
-RUN apt-get install maven
+RUN apk update
 
-RUN apt-get install pandoc -y
-RUN apt-get install pdflatex -y
-RUN apt-get install texlive-latex-base texlive-fonts-recommended texlive-latex-extra -y
+# Install Maven
+RUN apk add maven
+
+RUN apk add pandoc -y
+RUN apk add pdflatex -y
+RUN apk add texlive-latex-base texlive-fonts-recommended texlive-latex-extra -y
 RUN mkdir -p /simplewebapp
 COPY ./src /simplewebapp
 WORKDIR /simplewebapp
