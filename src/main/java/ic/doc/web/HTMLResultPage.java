@@ -8,6 +8,7 @@ public class HTMLResultPage implements Page {
 
     private final String query;
     private final String answer;
+    private final String templatePath = "templates/results.html";
 
     public HTMLResultPage(String query, String answer) {
         this.query = query;
@@ -16,26 +17,15 @@ public class HTMLResultPage implements Page {
 
     public void writeTo(HttpServletResponse resp) throws IOException {
         resp.setContentType("text/html");
-        PrintWriter writer = resp.getWriter();
 
-        // Header
-        writer.println("<html>");
-        writer.println("<head><title>" + query + "</title></head>");
-        writer.println("<body>");
+        String htmlTemplate = new String(Files.readAllBytes(Paths.get(templatePath)));
 
-        // Content
-        if (answer == null || answer.isEmpty()) {
-            writer.println("<h1>Sorry</h1>");
-            writer.print("<p>Sorry, we didn't understand <em>" + query + "</em></p>");
-        } else {
-            writer.println("<h1>" + query + "</h1>");
-            writer.println("<p>" + answer.replace("\n", "<br>") + "</p>");
-        }
+        String htmlContent = htmlTemplate
+                .replace("${query}", query)
+                .replace("${answer}", (answer == null || answer.isEmpty())
+                        ? "Sorry, we didn't understand <em>" + query + "</em>"
+                        : answer.replace("\n", "<br>"));
 
-        writer.println("<p><a href=\"/\">Back to Search Page</a></p>");
-
-        // Footer
-        writer.println("</body>");
-        writer.println("</html>");
+        resp.getWriter().write(htmlContent);
     }
 }

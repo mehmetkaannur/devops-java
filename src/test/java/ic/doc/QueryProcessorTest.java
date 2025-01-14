@@ -26,7 +26,27 @@ public class QueryProcessorTest {
     }
 
     @Test
+    public void knowsAboutNewton() throws Exception {
+        assertThat(queryProcessor.process("Newton"), containsString("mathematician"));
+    }
+
+    @Test
+    public void knowsAboutEinstein() throws Exception {
+        assertThat(queryProcessor.process("Einstein"), containsString("theory of relativity"));
+    }
+
+    @Test
+    public void knowsAboutDarwin() throws Exception {
+        assertThat(queryProcessor.process("Darwin"), containsString("evolution"));
+    }
+
+    @Test
     public void isNotCaseSensitive() throws Exception {
-        assertThat(queryProcessor.process("shakespeare"), containsString("playwright"));
+        assertThat(queryProcessor.process("sHakESpeAre"), containsString("playwright"));
+    }
+
+    @Test
+    public void doesNotMatchPartialKeywords() throws Exception {
+        assertThat(queryProcessor.process("shakes"), is(""));
     }
 }

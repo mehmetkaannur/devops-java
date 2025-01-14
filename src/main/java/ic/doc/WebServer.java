@@ -1,6 +1,7 @@
 package ic.doc;
 
 import ic.doc.web.HTMLResultPage;
+import ic.doc.web.MDResultPage;
 import ic.doc.web.IndexPage;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.servlet.ServletHandler;
@@ -27,10 +28,15 @@ public class WebServer {
         @Override
         protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
             String query = req.getParameter("q");
+            String format = req.getParameter("format");
             if (query == null) {
                 new IndexPage().writeTo(resp);
-            } else {
+            } else if (format == "html") {
                 new HTMLResultPage(query, new QueryProcessor().process(query)).writeTo(resp);
+            } else if (format == "markdown") {
+                new MDResultPage(query, new QueryProcessor().process(query)).writeTo(resp);
+            } else {
+                new IndexPage().writeTo(resp);
             }
         }
     }
@@ -39,4 +45,3 @@ public class WebServer {
         new WebServer();
     }
 }
-
