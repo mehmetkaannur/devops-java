@@ -31,9 +31,9 @@ public class WebServer {
             String format = req.getParameter("format");
             if (query == null) {
                 new IndexPage().writeTo(resp);
-            } else if (format == "html") {
+            } else if ("html".equals(format)) {
                 new HTMLResultPage(query, new QueryProcessor().process(query)).writeTo(resp);
-            } else if (format == "markdown") {
+            } else if ("markdown".equals(format)) {
                 new MDResultPage(query, new QueryProcessor().process(query)).writeTo(resp);
             } else {
                 new IndexPage().writeTo(resp);
