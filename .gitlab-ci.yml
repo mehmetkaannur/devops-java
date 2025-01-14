@@ -19,8 +19,8 @@ stage-job:
   script:
     - mvn package
     - docker build -t my_image .
-    - pm2 stop all || true
-    - pm2 start "docker run -e PORT=5000 -p 5000:5000 my_image" --name "web_app"
+    - pm2 delete all || true
+    - pm2 start "docker run -p 5000:5000 my_image" --name "web_app"
 
 deploy-job:
   stage: deploy_production
