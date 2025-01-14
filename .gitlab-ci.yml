@@ -19,8 +19,8 @@ stage-job:
   script:
     - mvn package
     - export PORT=5000
-    - pm2 stop target/bin/simplewebapp || true
-    - pm2 start target/bin/simplewebapp
+    # - pm2 stop target/bin/simplewebapp || true
+    - pm2 start target/bin/simplewebapp --name run_web_app
 
 deploy-job:
   stage: deploy_production
