@@ -25,4 +25,5 @@ stage-job:
 deploy-job:
   stage: deploy_production
   script:
+    - mvn package
     - tsuru app deploy --app simplewebapp-mkn123 target ./Procfile
