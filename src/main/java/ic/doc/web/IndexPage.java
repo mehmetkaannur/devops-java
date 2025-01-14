@@ -2,40 +2,35 @@ package ic.doc.web;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.net.URISyntaxException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.FileSystemNotFoundException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 
 public class IndexPage implements Page {
 
-    private final String templatePath = "index.html";
-
     public void writeTo(HttpServletResponse resp) throws IOException {
         resp.setContentType("text/html");
+        String htmlTemplate = "<!DOCTYPE html>" +
+        "<html lang=\"en\">" +
+        "<head>" +
+            "<meta charset=\"UTF-8\">" +
+            "<title>Welcome</title>" +
+        "</head>" +
+        "<body>" +
+            "<h1>Welcome!!</h1>" +
+            "<form action=\"/\" method=\"GET\">" +
+                "<label for=\"query\">Enter your query in the box below:</label><br>" +
+                "<input type=\"text\" id=\"query\" name=\"q\" required><br><br>" +
+        
+                "<label for=\"format\">Choose output format:</label><br>" +
+                    "<input type=\"radio\" id=\"html\" name=\"format\" value=\"html\" checked>" +
+                    "<label for=\"html\">HTML</label><br>" +
+                    
+                    "<input type=\"radio\" id=\"markdown\" name=\"format\" value=\"markdown\">" +
+                    "<label for=\"markdown\">Markdown</label><br><br>" +
+        
+                "<button type=\"submit\">Submit</button>" +
+            "</form>" +
+        "</body>" +
+        "</html>";
 
-        try {
-            String filePath = Paths.get(
-                getClass().getClassLoader().getResource(templatePath).toURI()
-            ).toString();
-
-            System.out.println("filepath: " + filePath);
-
-            String htmlTemplate = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
-
-            resp.getWriter().write(htmlTemplate);
-        } catch (URISyntaxException e) {
-            e.printStackTrace();
-        } catch (FileSystemNotFoundException e) {
-            String currentDir = Paths.get("").toAbsolutePath().toString();
-            String filePath = Paths.get(currentDir, "src", "main", "resources", 
-                            templatePath).toString();
-            System.out.println("filepath: " + filePath);
-
-            String htmlTemplate = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
-
-            resp.getWriter().write(htmlTemplate);                
-        }
+        resp.getWriter().write(htmlTemplate);
     }
 }
