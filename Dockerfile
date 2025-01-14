@@ -1,14 +1,12 @@
-FROM amazoncorretto:21
+FROM openjdk:17-slim
 
-RUN uname -a
-
-RUN apk update
+RUN apt-get update
 
 # Install Maven
-RUN apk add --update maven
+RUN apt-get install maven -y
 
-RUN apk add pandoc -y
-RUN apk add pdflatex -y
+RUN apt-get install pandoc -y
+RUN apt-get install pdflatex -y
 RUN apk add texlive-latex-base texlive-fonts-recommended texlive-latex-extra -y
 RUN mkdir -p /simplewebapp
 COPY ./src /simplewebapp
