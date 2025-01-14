@@ -20,9 +20,9 @@ stage-job:
     - mvn package
     - docker build -t my_image .
     - pm2 delete all || true
+    - docker stop my_image || true
     - docker build -t my_image .
     - docker run -p 5000:5000 my_image
-    #- pm2 start "docker build -t my_image .; docker run -p 5000:5000 my_image" --name "web_app"
 
 deploy-job:
   stage: deploy_production
