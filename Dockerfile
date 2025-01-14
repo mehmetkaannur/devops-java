@@ -8,7 +8,7 @@ RUN apt-get install maven -y
 RUN apt-get install pandoc -y
 RUN apt-get install texlive-latex-base texlive-fonts-recommended texlive-latex-extra -y
 RUN mkdir -p /simplewebapp
-COPY ./src /simplewebapp
+COPY . /simplewebapp
 WORKDIR /simplewebapp
 RUN mvn package
 RUN sh /target/bin/simplewebapp
