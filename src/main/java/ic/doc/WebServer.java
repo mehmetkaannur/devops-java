@@ -2,6 +2,7 @@ package ic.doc;
 
 import ic.doc.web.HTMLResultPage;
 import ic.doc.web.MDResultPage;
+import ic.doc.web.PDFResultPage;
 import ic.doc.web.IndexPage;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.servlet.ServletHandler;
@@ -35,6 +36,8 @@ public class WebServer {
                 new HTMLResultPage(query, new QueryProcessor().process(query)).writeTo(resp);
             } else if ("markdown".equals(format)) {
                 new MDResultPage(query, new QueryProcessor().process(query)).writeTo(resp);
+            } else if ("pdf".equals(format)) {
+                new PDFResultPage(query, new QueryProcessor().process(query)).writeTo(resp);
             } else {
                 new IndexPage().writeTo(resp);
             }

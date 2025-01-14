@@ -14,18 +14,23 @@ public class MDResultPage implements Page {
         this.answer = answer;
     }
 
+    public String generateMarkdown() {
+        String markdownContent;
+        if (answer == null || answer.isEmpty()) {
+            markdownContent = "# Query: " + query + "\n\nNo result found for your query.";
+        } else {
+            markdownContent = "# Query: " + query + "\n\n" + answer;
+        }
+        return markdownContent;
+    }
+
     public void writeTo(HttpServletResponse resp) throws IOException {
         resp.setContentType("text/plain");
         resp.setHeader("Content-Disposition", "attachment; filename=\"response.md\"");
 
         try (PrintWriter writer = resp.getWriter()) {
-            if (answer == null || answer.isEmpty()) {
-                String markdownContent = "# Query: " + query + "\n\nNo result found for your query.";
-                writer.println(markdownContent);
-            } else {
-                String markdownContent = "# Query: " + query + "\n\n" + answer;
-                writer.println(markdownContent);
-            }
+            String markdownContent = generateMarkdown();
+            writer.println(markdownContent);
         }
     }
 }
