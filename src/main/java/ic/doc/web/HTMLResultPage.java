@@ -2,7 +2,9 @@ package ic.doc.web;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.FileSystemNotFoundException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -20,18 +22,37 @@ public class HTMLResultPage implements Page {
     public void writeTo(HttpServletResponse resp) throws IOException {
         resp.setContentType("text/html");
 
-        String currentDir = Paths.get("").toAbsolutePath().toString();
-        String filePath = Paths.get(currentDir, "src", "main", "java", 
-                          this.getClass().getPackage().getName().replace(".", "/"),
-                          "templates", templatePath).toString();
+        try {
+            String filePath = Paths.get(
+                getClass().getClassLoader().getResource(templatePath).toURI()
+            ).toString();
 
-        String htmlTemplate = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
+            System.out.println("filepath: " + filePath);
 
-        String htmlContent = htmlTemplate
+            String htmlTemplate = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
+
+            String htmlContent = htmlTemplate
             .replace("${query}", query)
             .replace("${answer}", (answer == null || answer.isEmpty())
                     ? "Sorry, we didn't understand <em>" + query + "</em>"
                     : answer.replace("\n", "<br>"));
-        resp.getWriter().write(htmlContent);
+            resp.getWriter().write(htmlContent);
+        } catch (URISyntaxException e) {
+            e.printStackTrace();
+        } catch (FileSystemNotFoundException e) {
+            String currentDir = Paths.get("").toAbsolutePath().toString();
+            String filePath = Paths.get(currentDir, "src", "main", "resources", 
+                            templatePath).toString();
+            System.out.println("filepath: " + filePath);
+
+            String htmlTemplate = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
+
+            String htmlContent = htmlTemplate
+            .replace("${query}", query)
+            .replace("${answer}", (answer == null || answer.isEmpty())
+                    ? "Sorry, we didn't understand <em>" + query + "</em>"
+                    : answer.replace("\n", "<br>"));
+            resp.getWriter().write(htmlContent);              
+        }
     }
 }

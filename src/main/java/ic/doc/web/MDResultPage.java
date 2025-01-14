@@ -20,7 +20,8 @@ public class MDResultPage implements Page {
 
         try (PrintWriter writer = resp.getWriter()) {
             if (answer == null || answer.isEmpty()) {
-                writer.println("No results found for your query.");
+                String markdownContent = "# Query: " + query + "\n\nNo result found for your query.";
+                writer.println(markdownContent);
             } else {
                 String markdownContent = "# Query: " + query + "\n\n" + answer;
                 writer.println(markdownContent);

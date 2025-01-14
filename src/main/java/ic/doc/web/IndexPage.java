@@ -2,7 +2,9 @@ package ic.doc.web;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.FileSystemNotFoundException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -13,13 +15,27 @@ public class IndexPage implements Page {
     public void writeTo(HttpServletResponse resp) throws IOException {
         resp.setContentType("text/html");
 
-        String currentDir = Paths.get("").toAbsolutePath().toString();
-        String filePath = Paths.get(currentDir, "src", "main", "java", 
-                          this.getClass().getPackage().getName().replace(".", "/"),
-                          "templates", templatePath).toString();
+        try {
+            String filePath = Paths.get(
+                getClass().getClassLoader().getResource(templatePath).toURI()
+            ).toString();
 
-        String htmlTemplate = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
+            System.out.println("filepath: " + filePath);
 
-        resp.getWriter().write(htmlTemplate);
+            String htmlTemplate = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
+
+            resp.getWriter().write(htmlTemplate);
+        } catch (URISyntaxException e) {
+            e.printStackTrace();
+        } catch (FileSystemNotFoundException e) {
+            String currentDir = Paths.get("").toAbsolutePath().toString();
+            String filePath = Paths.get(currentDir, "src", "main", "resources", 
+                            templatePath).toString();
+            System.out.println("filepath: " + filePath);
+
+            String htmlTemplate = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
+
+            resp.getWriter().write(htmlTemplate);                
+        }
     }
 }
