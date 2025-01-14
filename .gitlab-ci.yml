@@ -28,5 +28,5 @@ stage-job:
 deploy-job:
   stage: deploy_production
   script:
-    - docker build -t my_image .
+    - sudo docker build -t my_image .
     - tsuru app deploy --app simplewebapp-mkn123 --dockerfile .
