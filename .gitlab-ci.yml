@@ -2,17 +2,40 @@ stages:
   - build
   - test
   - deploy_staging
+  - push_image
   - deploy_production
+
+variables:
+  IMAGE_NAME: "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG"
 
 build-job:
   stage: build
   script:
     - mvn compile
 
+docker-build:
+  stage: build
+  script:
+    - docker build -t $IMAGE_NAME .
+  tags:
+    - docker
+
 test-job:
   stage: test
   script:
     - mvn test
+  artifacts:
+    reports:
+      junit: target/surefire-reports/*.xml
+    expire_in: 3 days
+
+docker-test:
+  stage: test
+  script:
+    - docker run -e PORT=5000 -p 5000:8080 $IMAGE_NAME
+    - curl -f http://localhost:5000 || exit 1
+  tags:
+    - docker
 
 stage-job:
   stage: deploy_staging
@@ -22,10 +45,21 @@ stage-job:
     - pm2 delete all || true
     - pm2 start "docker build -t my_image .; docker run -p 5000:5000 my_image" --name "web_app"
 
+docker-push:
+  stage: push_image
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker push $IMAGE_NAME
+  only:
+    - master
+  tags:
+    - docker
+
 deploy-job:
   stage: deploy_production
   script:
-    - docker build -t my_image .
-    - tsuru app deploy --app simplewebapp-mkn123 --dockerfile .
+    - tsuru app-deploy --image $IMAGE_NAME --app simplewebapp-mkn123
   only:
     - master
+  tags:
+    - docker
