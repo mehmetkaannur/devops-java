@@ -4,6 +4,11 @@ stages:
   - deploy_staging
   - deploy_production
 
+cache:
+  key: maven-cache
+  paths:
+    - .m2/repository
+
 build-job:
   stage: build
   script:
