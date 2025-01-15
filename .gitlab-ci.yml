@@ -1,9 +1,16 @@
+image: openjdk:17-slim
+
 stages:
   - build
   - test
   - deploy_staging
   - push_image
   - deploy_production
+
+cache:
+  key: maven-cache
+  paths:
+    - .m2/repository
 
 variables:
   IMAGE_NAME: "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG"
