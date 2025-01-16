@@ -1,8 +1,8 @@
 stages:
   - build
   - test
-  - deploy_staging
   - push_image
+  - deploy_staging
   - deploy_production
 
 variables:
@@ -27,6 +27,12 @@ test-code:
       junit: target/surefire-reports/*.xml
     expire_in: 3 days
 
+docker-push:
+  stage: push_image
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker push $IMAGE_NAME
+
 stage-job:
   stage: deploy_staging
   script:
@@ -34,14 +40,6 @@ stage-job:
     - docker rm -v -f $(docker ps -qa) || true
     - docker pull $IMAGE_NAME
     - pm2 start "docker run -p 5000:5000 $IMAGE_NAME"
-
-docker-push:
-  stage: push_image
-  script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker push $IMAGE_NAME
-  only:
-    - master
 
 deploy-job:
   stage: deploy_production
