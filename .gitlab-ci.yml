@@ -68,7 +68,7 @@ deploy-job:
   script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker pull $IMAGE_NAME
-    - tsuru app-deploy --image $IMAGE_NAME --app simplewebapp-mkn123 --verbose
+    - tsuru app deploy --image $IMAGE_NAME --app simplewebapp-mkn123
   only:
     - master
   tags:
