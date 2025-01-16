@@ -42,8 +42,6 @@ docker-push:
 
 test-project:
   stage: test
-  needs:
-    - job: build-job
   script:
     - mvn test
   artifacts:
