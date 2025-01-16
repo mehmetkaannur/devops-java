@@ -5,6 +5,14 @@ stages:
   - deploy_staging
   - deploy_production
 
+cache:
+  key: maven-cache
+  paths:
+    - .m2/repository
+
+default:
+  image: mehmetkaannur/devops-java:ci-image
+
 variables:
   IMAGE_NAME: "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG"
 
@@ -40,6 +48,8 @@ stage-job:
     - docker rm -v -f $(docker ps -qa) || true
     - docker pull $IMAGE_NAME
     - pm2 start "docker run -p 5000:5000 $IMAGE_NAME"
+  tags:
+    - deployment
 
 deploy-job:
   stage: deploy_production
@@ -47,3 +57,5 @@ deploy-job:
     - tsuru app-deploy --image $IMAGE_NAME --app simplewebapp-mkn123
   only:
     - master
+  tags:
+    - deployment
