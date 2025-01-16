@@ -9,6 +9,9 @@ cache:
   paths:
     - .m2/repository
 
+default:
+  image: mehmetkaannur/devops-java:ci-image
+
 build-job:
   stage: build
   script:
