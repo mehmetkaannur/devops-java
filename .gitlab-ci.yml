@@ -11,6 +11,10 @@ cache:
 
 variables:
   IMAGE_NAME: "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG"
+  DOCKER_DRIVER: overlay2
+
+services:
+  - docker:dind
 
 build-job:
   stage: build
@@ -24,8 +28,6 @@ docker-build:
   stage: build
   script:
     - docker build -t $IMAGE_NAME .
-  tags:
-    - docker
 
 test-code:
   stage: test
@@ -43,8 +45,6 @@ docker-push:
   script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker push $IMAGE_NAME
-  tags:
-    - docker
 
 stage-job:
   stage: deploy_staging
@@ -55,8 +55,6 @@ stage-job:
     - docker rm -v -f $(docker ps -qa) || true
     - docker pull $IMAGE_NAME
     - pm2 start "docker run -p 5000:5000 $IMAGE_NAME"
-  tags:
-    - docker
 
 deploy-job:
   stage: deploy_production
@@ -64,5 +62,3 @@ deploy-job:
     - tsuru app-deploy --image $IMAGE_NAME --app simplewebapp-mkn123
   only:
     - master
-  tags:
-    - docker
