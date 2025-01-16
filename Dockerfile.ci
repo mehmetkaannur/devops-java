@@ -1,13 +1,5 @@
 FROM maven:3.8.5-openjdk-17
 
-# Install required tools
-RUN apt-get update && apt-get install -y \
-    docker.io \
-    pm2 \
-    curl \
-    gnupg
-
-# Install tsuru CLI
-RUN curl -fsSL https://tsuru.io/get_tsuru.sh | bash
+RUN apt-get update && apt-get install -y docker.io pm2
 
 WORKDIR /simplewebapp
