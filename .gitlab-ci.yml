@@ -41,3 +41,5 @@ deploy-job:
     - tsuru app deploy --app simplewebapp-mkn123 --dockerfile .
   only:
     - master
+  tags:
+    - production
