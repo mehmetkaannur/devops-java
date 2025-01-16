@@ -5,7 +5,8 @@ RUN apt-get update && \
   pandoc \
   texlive-latex-base \
   texlive-fonts-recommended \
-  texlive-latex-extra
+  texlive-latex-extra \
+  && rm -rf /var/lib/apt/lists/*
 RUN mkdir -p /simplewebapp
 COPY . /simplewebapp
 WORKDIR /simplewebapp
