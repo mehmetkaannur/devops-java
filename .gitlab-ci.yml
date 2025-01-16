@@ -1,7 +1,6 @@
 stages:
   - build
   - test
-  - push_image
   - deploy_staging
   - deploy_production
 
@@ -27,7 +26,19 @@ build-job:
 docker-build:
   stage: build
   script:
+    - echo $CI_REGISTRY
+    - echo $IMAGE_NAME
     - docker build -t $IMAGE_NAME .
+  tags:
+    - docker
+
+docker-push:
+  stage: build
+  needs:
+    - job: docker-build
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker push $IMAGE_NAME
   tags:
     - docker
 
@@ -42,14 +53,6 @@ test-code:
       junit: target/surefire-reports/*.xml
     expire_in: 3 days
 
-docker-push:
-  stage: push_image
-  script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker push $IMAGE_NAME
-  tags:
-    - docker
-
 stage-job:
   stage: deploy_staging
   script:
@@ -63,10 +66,9 @@ stage-job:
 deploy-job:
   stage: deploy_production
   script:
-    # - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    # - docker pull $IMAGE_NAME
-    # - tsuru app-deploy --image $IMAGE_NAME --app simplewebapp-mkn123 --verbose
-    - tsuru app-deploy --app simplewebapp-mkn123 --dockerfile .
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker pull $IMAGE_NAME
+    - tsuru app-deploy --image $IMAGE_NAME --app simplewebapp-mkn123 --verbose
   only:
     - master
   tags:
