@@ -8,6 +8,7 @@ RUN apt-get update && \
   texlive-latex-base \
   texlive-fonts-recommended \
   texlive-latex-extra \
+  lmodern \
   docker.io \
   curl \
   && rm -rf /var/lib/apt/lists/* \
