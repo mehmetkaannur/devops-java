@@ -1,7 +1,6 @@
 stages:
   - build
   - test
-  - push_image
   - deploy_staging
   - deploy_production
 
@@ -9,9 +8,6 @@ cache:
   key: maven-cache
   paths:
     - .m2/repository
-
-default:
-  image: mehmetkaannur/devops-java:ci-image
 
 variables:
   IMAGE_NAME: "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG"
@@ -43,7 +39,7 @@ test-code:
     expire_in: 3 days
 
 docker-push:
-  stage: push_image
+  stage: deploy_staging
   script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker push $IMAGE_NAME
@@ -52,6 +48,8 @@ docker-push:
 
 stage-job:
   stage: deploy_staging
+  dependencies:
+    - docker-push
   script:
     - pm2 stop all || true
     - docker rm -v -f $(docker ps -qa) || true
