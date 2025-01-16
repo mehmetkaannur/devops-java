@@ -1,12 +1,8 @@
-FROM openjdk:17-slim
+FROM maven:3.9.9-eclipse-temurin-11
 
-RUN apt-get update
-
-# Install Maven
-RUN apt-get install maven -y
-
-RUN apt-get install pandoc -y
-RUN apt-get install texlive-latex-base texlive-fonts-recommended texlive-latex-extra -y
+RUN apt update && \
+  apt install pandoc texlive-latex-base \
+  texlive-fonts-recommended texlive-latex-extra -y
 RUN mkdir -p /simplewebapp
 COPY . /simplewebapp
 WORKDIR /simplewebapp
