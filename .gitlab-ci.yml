@@ -35,7 +35,7 @@ stage-job:
     - docker build -t my_image .
     - pm2 start "docker run -p 5000:5000 my_image"
   tags:
-    - production
+    - deployment
 
 deploy-job:
   stage: deploy_production
@@ -44,4 +44,4 @@ deploy-job:
   only:
     - master
   tags:
-    - production
+    - deployment
