@@ -14,7 +14,8 @@ build-job:
   script:
     - mvn compile
   artifacts:
-    - target/classes/*
+    paths:
+      - target/classes/*
 
 test-job:
   stage: test
