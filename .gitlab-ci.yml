@@ -1,6 +1,7 @@
 stages:
   - build
   - test
+  - push_image
   - deploy_staging
   - deploy_production
 
@@ -9,14 +10,13 @@ cache:
   paths:
     - .m2/repository
 
+default:
+  image: mehmetkaannur/devops-java:ci-image
+
 variables:
   IMAGE_NAME: "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG"
-  DOCKER_DRIVER: overlay2
 
-services:
-  - docker:dind
-
-build-project:
+build-job:
   stage: build
   script:
     - mvn compile
@@ -26,25 +26,15 @@ build-project:
 
 docker-build:
   stage: build
-  image: docker:20.10
   script:
-    - echo $CI_REGISTRY
     - docker build -t $IMAGE_NAME .
   tags:
     - docker
 
-
-docker-push:
-  stage: build
-  image: docker:20.10
-  needs:
-    - job: docker-build
-  script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker push $IMAGE_NAME
-
-test-project:
+test-code:
   stage: test
+  dependencies:
+    - build-job
   script:
     - mvn test
   artifacts:
@@ -60,11 +50,8 @@ docker-push:
   tags:
     - docker
 
-
 stage-job:
   stage: deploy_staging
-  needs:
-    - job: docker-push
   script:
     - pm2 stop all || true
     - docker rm -v -f $(docker ps -qa) || true
@@ -76,7 +63,6 @@ stage-job:
 deploy-job:
   stage: deploy_production
   script:
-    - docker pull $IMAGE_NAME
     - tsuru app-deploy --image $IMAGE_NAME --app simplewebapp-mkn123
   only:
     - master
