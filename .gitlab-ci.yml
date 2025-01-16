@@ -25,6 +25,10 @@ build-job:
 
 docker-build:
   stage: build
+  artifacts:
+    paths:
+      - devops-java-image.tar
+    expire_in: 1 week
   script:
     - echo $CI_REGISTRY
     - echo $IMAGE_NAME
@@ -66,9 +70,8 @@ stage-job:
 deploy-job:
   stage: deploy_production
   script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker pull $IMAGE_NAME
-    - tsuru app deploy --image $IMAGE_NAME --app simplewebapp-mkn123
+    - docker load -i devops-java-image.tar
+    - tsuru app deploy --image devops-java --app simplewebapp-mkn123
   only:
     - master
   tags:
