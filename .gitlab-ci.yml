@@ -28,6 +28,9 @@ docker-build:
   stage: build
   script:
     - docker build -t $IMAGE_NAME .
+  tags:
+    - docker
+
 
 test-code:
   stage: test
@@ -45,6 +48,9 @@ docker-push:
   script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker push $IMAGE_NAME
+  tags:
+    - docker
+
 
 stage-job:
   stage: deploy_staging
@@ -54,7 +60,7 @@ stage-job:
     - docker pull $IMAGE_NAME
     - pm2 start "docker run -p 5000:5000 $IMAGE_NAME"
   tags:
-    - deployment
+    - docker
 
 deploy-job:
   stage: deploy_production
@@ -63,4 +69,4 @@ deploy-job:
   only:
     - master
   tags:
-    - deployment
+    - docker
