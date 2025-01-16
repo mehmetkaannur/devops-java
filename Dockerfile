@@ -1,7 +1,7 @@
 # Start with Maven and OpenJDK 11 base image
 FROM maven:3.9.9-eclipse-temurin-11
 
-# Install necessary packages: Docker CLI, PM2, and dependencies for Pandoc
+# Installing necessary packages
 RUN apt-get update && \
   apt-get install -y --no-install-recommends \
   pandoc \
@@ -23,11 +23,6 @@ COPY . /simplewebapp
 # Set working directory
 WORKDIR /simplewebapp
 
-# Build the project using Maven
 RUN mvn package
-
-# Expose the desired port
 ENV PORT=5000
-
-# Set the entrypoint for the container
 CMD sh /simplewebapp/target/bin/simplewebapp
