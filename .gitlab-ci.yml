@@ -4,11 +4,6 @@ stages:
   - deploy_staging
   - deploy_production
 
-cache:
-  key: maven-cache
-  paths:
-    - .m2/repository
-
 default:
   image: mehmetkaannur/devops-java:ci-image
 
