@@ -14,7 +14,7 @@ public class IndexPage implements Page {
             "<title>Welcome</title>" +
         "</head>" +
         "<body>" +
-            "<h1>Welcome!!</h1>" +
+            "<h1>Welcome Jason!!!!</h1>" +
             "<form action=\"/\" method=\"GET\">" +
                 "<label for=\"query\">Enter your query in the box below:</label><br>" +
                 "<input type=\"text\" id=\"query\" name=\"q\" required><br><br>" +
