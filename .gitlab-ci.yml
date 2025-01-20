@@ -19,14 +19,14 @@ build-job:
       - target/classes/*
 
 docker-build:
-  stage: build
+  stage: deploy_staging
   script:
     - docker build -t $IMAGE_NAME .
   tags:
     - docker
 
 docker-push:
-  stage: build
+  stage: deploy_staging
   needs:
     - job: docker-build
   script:
