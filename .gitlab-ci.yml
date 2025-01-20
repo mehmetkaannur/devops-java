@@ -48,6 +48,8 @@ test-job:
 
 stage-job:
   stage: deploy_staging
+  needs:
+    - job: docker-push
   script:
     - pm2 stop all || true
     - docker rm -v -f $(docker ps -qa) || true
